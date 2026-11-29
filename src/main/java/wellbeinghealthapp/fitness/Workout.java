@@ -33,7 +33,7 @@ public class Workout extends WellbeingHealth {
     public final String createWorkoutReport() {
         String workoutOutput;
         
-        ArrayList<String> routine = new ArrayList<String>();
+        ArrayList<String> routine = new ArrayList<>();
         
         routine.add(workout);
         routine.add(reps + " reps");

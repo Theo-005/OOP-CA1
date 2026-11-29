@@ -4,6 +4,12 @@
  */
 package wellbeinghealthapp.fitness;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import wellbeinghealthapp.WellbeingHealthGUI;
@@ -18,6 +24,7 @@ import wellbeinghealthapp.WellbeingHealthGUI;
 public class FitnessGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FitnessGUI.class.getName());
+    
     
     String name, date;
     int age;
@@ -38,6 +45,7 @@ public class FitnessGUI extends javax.swing.JFrame {
      */
     public FitnessGUI() {
         initComponents();
+        loadFromFile();
     }
     
     /**
@@ -71,6 +79,46 @@ public class FitnessGUI extends javax.swing.JFrame {
     }
     
     
+    private void saveToFile() {
+        File f;
+        FileOutputStream fStream;
+        ObjectOutputStream oStream;
+        
+        try {
+            f = new File("fitness_tracker.dat");
+            
+            fStream = new FileOutputStream(f);
+            oStream = new ObjectOutputStream(fStream);
+            
+            oStream.writeObject(routine);
+            oStream.close();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Error saving the file: " + e);
+        }
+    }
+    
+    private void loadFromFile() {
+        File f;
+        FileInputStream fStream;
+        ObjectInputStream oStream;
+        
+        try {
+            f = new File("fitness_tracker.dat");
+            
+            if (!f.exists()) {
+                return;
+            }
+            
+            fStream = new FileInputStream(f);
+            oStream = new ObjectInputStream(fStream);
+            
+            routine = (ArrayList<String>) oStream.readObject();      
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Error reading the file: " + e);
+        } catch (ClassNotFoundException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }       
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -420,6 +468,9 @@ public class FitnessGUI extends javax.swing.JFrame {
         stepsOutput = "";
         routine.clear();
         
+        
+        saveToFile();
+        
         JOptionPane.showMessageDialog(null, "Log successfully cleared.");
         
     }//GEN-LAST:event_clearAllActionPerformed
@@ -489,6 +540,8 @@ public class FitnessGUI extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "WORKOUT " + (i + 1) + ":\n\n" + routine.get(i));
             }    
             JOptionPane.showMessageDialog(null, stepsOutput);
+            saveToFile();
+            JOptionPane.showMessageDialog(null, "Your workout routines have now been successfully saved.");
             
         } else {
             JOptionPane.showMessageDialog(null, "An error has a occurred:\nFitness tracker is empty or is missing details\nPlease add your data correctly first.");
