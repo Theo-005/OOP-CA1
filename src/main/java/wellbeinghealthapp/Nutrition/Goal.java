@@ -6,7 +6,7 @@ package wellbeinghealthapp.Nutrition;
 
 /**
  *
- * @author karlw
+ * @author karl ward
  */
 public class Goal {
     private double calsG;

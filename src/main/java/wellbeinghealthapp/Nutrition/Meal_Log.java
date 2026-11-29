@@ -6,7 +6,7 @@ package wellbeinghealthapp.Nutrition;
 import wellbeinghealthapp.WellbeingHealth;
 /**
  *
- * @author karlw
+ * @author karl ward
  */
 public class Meal_Log extends WellbeingHealth {
     private String meal_ML;

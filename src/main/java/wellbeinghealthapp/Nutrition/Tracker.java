@@ -6,7 +6,7 @@ package wellbeinghealthapp.Nutrition;
 
 /**
  *
- * @author karlw
+ * @author karl ward
  */
 public class Tracker {
 
@@ -14,10 +14,8 @@ public class Tracker {
 
     }
 
-    public double calcPro(double pro_ML, double proG)
-    {
-        if(proG == 0)
-        {
+    public double calcPro(double pro_ML, double proG){
+        if(proG == 0){
             return 0;
         }
 
@@ -25,8 +23,7 @@ public class Tracker {
     }
 
     public double calcCals(double cals_ML, double calsG){
-        if(calsG == 0)
-        {
+        if(calsG == 0){
             return 0;
         }
 
@@ -34,8 +31,7 @@ public class Tracker {
     }
 
     public double calcCarbs(double carbs_ML, double carbsG){
-        if(carbsG == 0)
-        {
+        if(carbsG == 0){
             return 0;
         }
 
@@ -43,8 +39,7 @@ public class Tracker {
     }
 
     public double calcFib(double fib_ML, double fibG){
-        if(fibG == 0)
-        {
+        if(fibG == 0){
             return 0;
         }
 
@@ -52,8 +47,7 @@ public class Tracker {
     }
 
     public double calcFat(double fat_ML, double fatG){
-        if(fatG == 0)
-        {
+        if(fatG == 0){
             return 0;
         }
 

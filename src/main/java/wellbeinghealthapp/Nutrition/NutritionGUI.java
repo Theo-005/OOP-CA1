@@ -19,7 +19,7 @@ import wellbeinghealthapp.WellbeingHealth;
 
 /**
  *
- * @author karlw
+ * @author karl ward
  */
 public class NutritionGUI extends javax.swing.JFrame {
 
