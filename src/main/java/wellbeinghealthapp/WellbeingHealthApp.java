@@ -8,6 +8,10 @@ package wellbeinghealthapp;
  *
  * @author stowe
  */
+
+//I, Theo Stowe, took inspiration throughout the project from the lecturer's notes and activities: https://moodle2026.ncirl.ie/course/view.php?id=372
+//I, Theo Stowe, took inspiration from my previous activities
+
 public class WellbeingHealthApp {
 
     public static void main(String[] args) {

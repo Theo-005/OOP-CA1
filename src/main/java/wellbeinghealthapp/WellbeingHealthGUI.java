@@ -11,10 +11,13 @@ package wellbeinghealthapp;
  */
 
 //Visual layout done by Theo Stowe
+//I, Theo Stowe, took inspiration throughout the project from the lecturer's notes and activities: https://moodle2026.ncirl.ie/course/view.php?id=372
+//I, Theo Stowe, took inspiration from my previous activities
 import wellbeinghealthapp.Nutrition.NutritionGUI;
 import wellbeinghealthapp.mind.MindGUI;
 import javax.swing.JOptionPane;
 import wellbeinghealthapp.fitness.FitnessGUI;
+
 
 public class WellbeingHealthGUI extends javax.swing.JFrame {
     
@@ -208,6 +211,7 @@ public class WellbeingHealthGUI extends javax.swing.JFrame {
             wh.setName(nameTF.getText());
             wh.setDate(dateTF.getText());
             wh.setAge(Integer.parseInt(ageTF.getText()));
+
 
             MindGUI mindUI = new MindGUI();
             mindUI.setWh(wh);

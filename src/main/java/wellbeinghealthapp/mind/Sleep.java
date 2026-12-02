@@ -9,6 +9,9 @@ package wellbeinghealthapp.mind;
  * @author stowe
  */
 
+//I took inspiration throughout the project from the lecturer's notes and activities: https://moodle2026.ncirl.ie/course/view.php?id=372
+//I took inspiration from my previous activities
+
 import wellbeinghealthapp.WellbeingHealth;
 
 public class Sleep extends WellbeingHealth{

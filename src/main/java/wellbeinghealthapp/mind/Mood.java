@@ -9,6 +9,9 @@ package wellbeinghealthapp.mind;
  * @author stowe
  */
 
+//I took inspiration throughout the project from the lecturer's notes and activities: https://moodle2026.ncirl.ie/course/view.php?id=372
+//I took inspiration from my previous activities
+
 import wellbeinghealthapp.WellbeingHealth;
 
 public class Mood extends WellbeingHealth{
@@ -35,8 +38,10 @@ public class Mood extends WellbeingHealth{
     public String calcMood(){
         if(moodVal< 5){
             moodMessage = "Your mood was really low.\nIf you nee to talk to someone please reach out to counselling@ncirl.ie";
-        } else{
-            moodMessage = "I'm glad you're having a good day";
+        } else if (moodVal> 5 && moodVal< 8){
+            moodMessage = "I'm glad you're having an okay day, hopefully tomorrowill be better";
+        }else{
+            moodMessage = "I'm glad you're having a great day";
         }
         
         return moodMessage;

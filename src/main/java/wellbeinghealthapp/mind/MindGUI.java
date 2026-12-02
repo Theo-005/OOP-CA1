@@ -19,12 +19,17 @@ import java.io.ObjectOutputStream;
  *
  * @author stowe
  */
+
+//I took inspiration throughout the project from the lecturer's notes and activities: https://moodle2026.ncirl.ie/course/view.php?id=372
+//I took inspiration from my previous activities
+
 public class MindGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MindGUI.class.getName());
     private ArrayList<WellbeingHealth> mList = new ArrayList<>();
-    private WellbeingHealth wh;
+    private WellbeingHealth wh = new WellbeingHealth();;
     private int nextId = 1;
+
 
     /**
      * Creates new form MindGUI
@@ -37,6 +42,7 @@ public class MindGUI extends javax.swing.JFrame {
     public void setWh(WellbeingHealth wh) {
         this.wh = wh;
     }
+    
     
     private void saveToFile() {
         File f;
@@ -330,6 +336,7 @@ public class MindGUI extends javax.swing.JFrame {
         int moodVal = Integer.parseInt(moodTF.getText());
         int sleepHrs = Integer.parseInt(sleepTF.getText());
         String entryText = journalTF.getText();
+        
 
         Mood m = new Mood(wh.getName(), wh.getDate(), wh.getAge(), moodVal);
         Sleep s = new Sleep(sleepHrs, wh.getName(), wh.getDate(), wh.getAge());
