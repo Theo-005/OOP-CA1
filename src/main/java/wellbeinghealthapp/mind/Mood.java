@@ -27,11 +27,11 @@ public class Mood extends WellbeingHealth{
         this.moodVal = moodVal;
     }
 
-    public int getMood() {
+    public int getMoodVal() {
         return moodVal;
     }
 
-    public void setMood(int moodVal) {
+    public void setMoodVal(int moodVal) {
         this.moodVal = moodVal;
     }
     
