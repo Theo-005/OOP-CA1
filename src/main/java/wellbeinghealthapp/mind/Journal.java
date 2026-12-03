@@ -37,6 +37,7 @@ public class Journal extends WellbeingHealth{
         this.entry = entry;
     }
     
+    //Theo: Formats the journal entry with its date and name
     @Override
     public String toString() {
         return "Journal (" + date + "): \n" + entry + "\nSigned, " + name;

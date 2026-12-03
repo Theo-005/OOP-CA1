@@ -14,6 +14,7 @@ package wellbeinghealthapp;
 
 public class WellbeingHealthApp {
 
+    //Theo: Creates and displays the initial home screen GUI
     public static void main(String[] args) {
         WellbeingHealthGUI mygui = new WellbeingHealthGUI();
         mygui.setVisible(true);

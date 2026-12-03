@@ -40,6 +40,7 @@ public class Sleep extends WellbeingHealth{
         return "Sleep (" + hours + " hrs): " + calcSleep();
     }
 
+    //Theo: Compares hours slept against age-based guidelines
     public String calcSleep(){
         if(age <= 2){
             if(hours < 11){

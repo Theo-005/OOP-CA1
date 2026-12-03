@@ -26,24 +26,30 @@ import java.io.ObjectOutputStream;
 public class MindGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MindGUI.class.getName());
+    //Theo: ArrayList storing Mood, Sleep, and Journal entries together
     private ArrayList<WellbeingHealth> mList = new ArrayList<>();
-    private WellbeingHealth wh = new WellbeingHealth();;
+    //Theo: Holds the user's name, date, and age passed from WellbeingHealthGUI
+    private WellbeingHealth wh = new WellbeingHealth();
+    //Theo: Tracks the next unique ID assigned to each set of Mind entries
     private int nextId = 1;
 
 
     /**
      * Creates new form MindGUI
      */
+    
+   //Theo: Loads any previously saved entries from file
     public MindGUI() {
         initComponents();
         loadFromFile();
     }
     
+    //Theo: Setter used by WellbeingHealthGUI to pass user details into this window
     public void setWh(WellbeingHealth wh) {
         this.wh = wh;
     }
     
-    
+    //Theo: Serializes mList to "mind_entries.dat"
     private void saveToFile() {
         File f;
         FileOutputStream fStream;
@@ -61,6 +67,7 @@ public class MindGUI extends javax.swing.JFrame {
         }
     }
 
+    //Theo: Loads saved entries from "mind_entries.dat" if the file exists
     private void loadFromFile() {
         File f;
         FileInputStream fStream;
@@ -328,36 +335,42 @@ public class MindGUI extends javax.swing.JFrame {
     private void mEnterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mEnterBtnActionPerformed
         // TODO add your handling code here:
         
+        //Theo: Ensure all Mind form fields are completed before saving
         if (moodTF.getText().isEmpty() || sleepTF.getText().isEmpty() || journalTF.getText().isEmpty()) {
             displayTxt.setText("WARNING:\nPlease enter all fields correctly.");
             return;
         }
 
+        //Theo: Read and convert user inputs from text fields
         int moodVal = Integer.parseInt(moodTF.getText());
         int sleepHrs = Integer.parseInt(sleepTF.getText());
         String entryText = journalTF.getText();
         
-
+        //Theo: Create Mood, Sleep, and Journal object and input values
         Mood m = new Mood(wh.getName(), wh.getDate(), wh.getAge(), moodVal);
         Sleep s = new Sleep(sleepHrs, wh.getName(), wh.getDate(), wh.getAge());
         Journal j = new Journal(entryText, wh.getName(), wh.getDate(), wh.getAge());
         
+        //Theo: Assign the same ID to all three objects
         m.setId(nextId);
         s.setId(nextId);
         j.setId(nextId); 
 
+        //Theo: Add all three objects to the ArrayList
         mList.add(m);
         mList.add(s);
         mList.add(j); 
         
         saveToFile();
 
+        //Theo: Display confirmation, user details, and calculated mood/sleep feedback
         displayTxt.setText("Your information was successfully entered!\n");
         displayTxt.append("[ID: " + nextId + "]\n");
         displayTxt.append(m.printDetails() + "\n");
         displayTxt.append("Mood: " + m.calcMood() + "\n");
         displayTxt.append("Sleep: " + s.calcSleep() + "\n");
         
+        //Theo: Increase the id by one
         nextId++;
 
         moodTF.setText("");
@@ -367,6 +380,7 @@ public class MindGUI extends javax.swing.JFrame {
 
     private void mExitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mExitBtnActionPerformed
         // TODO add your handling code here:
+        //Theo: Return to the main WellbeingHealthGUI window and close MindGUI
         WellbeingHealthGUI mygui = new WellbeingHealthGUI();
         mygui.setVisible(true);
         this.dispose();
@@ -389,6 +403,7 @@ public class MindGUI extends javax.swing.JFrame {
 
     private void mDisplayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mDisplayBtnActionPerformed
         // TODO add your handling code here:
+        //Theo: Loop through mList and display each entry
         if (mList.isEmpty()) {
             displayTxt.setText("No entries to display.");
             return;
@@ -404,6 +419,7 @@ public class MindGUI extends javax.swing.JFrame {
 
     private void mSearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mSearchBtnActionPerformed
         // TODO add your handling code here:
+        //Theo: Validate the ID input and search mList for all objects matching that ID
         if (mList.isEmpty()) {
             displayTxt.setText("No entries available to search.");
             return;
@@ -442,6 +458,7 @@ public class MindGUI extends javax.swing.JFrame {
 
     private void mDeleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mDeleteBtnActionPerformed
         // TODO add your handling code here:
+        //Theo: Validate the ID input and remove all matching objects from mList
         if (mList.isEmpty()) {
             displayTxt.setText("No entries available to delete.");
             return;

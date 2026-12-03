@@ -35,6 +35,7 @@ public class Mood extends WellbeingHealth{
         this.moodVal = moodVal;
     }
     
+    //Theo: Evaluates the mood score: suggests NCI counselling support if below 5
     public String calcMood(){
         if(moodVal< 5){
             moodMessage = "Your mood was really low.\nIf you nee to talk to someone please reach out to counselling@ncirl.ie";

@@ -202,17 +202,19 @@ public class WellbeingHealthGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         //If mindRB is selected written by Theo Stowe
         if (mindRB.isSelected()) {
+            //Theo: Validate that all required user fields are filled
             if (nameTF.getText().isEmpty() || dateTF.getText().isEmpty() || ageTF.getText().isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Please enter all fields correctly.");
                 return;
             }
 
+            //Theo: Package the user's name, date, and age into a WellbeingHealth object
             WellbeingHealth wh = new WellbeingHealth();
             wh.setName(nameTF.getText());
             wh.setDate(dateTF.getText());
             wh.setAge(Integer.parseInt(ageTF.getText()));
 
-
+            //Theo: Open MindGUI, pass the user details to it, and close the main window
             MindGUI mindUI = new MindGUI();
             mindUI.setWh(wh);
             mindUI.setVisible(true);
@@ -265,6 +267,7 @@ public class WellbeingHealthGUI extends javax.swing.JFrame {
     private void exitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBtnActionPerformed
         // TODO add your handling code here:
         //Written by Theo Stowe
+        //Theo: Terminates the application
         System.exit(0);
     }//GEN-LAST:event_exitBtnActionPerformed
 
